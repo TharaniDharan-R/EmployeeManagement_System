@@ -1,0 +1,774 @@
+<div class="app-layout">
+
+  <!-- ==============================
+       SIDEBAR
+       ============================== -->
+
+  <aside class="sidebar">
+
+    <div class="logo">
+      <div class="logo-icon">E</div>
+
+      <div>
+        <h2>EMS</h2>
+        <span>Employee Hub</span>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+
+      <a class="nav-item active">
+        <span>▣</span>
+        Dashboard
+      </a>
+
+      <a class="nav-item">
+        <span>👥</span>
+        Employees
+      </a>
+
+    </nav>
+
+    <div class="sidebar-bottom">
+
+      <a class="nav-item">
+        <span>⚙</span>
+        Settings
+      </a>
+
+    </div>
+
+  </aside>
+
+
+  <!-- ==============================
+       MAIN CONTENT
+       ============================== -->
+
+  <main class="main-content">
+
+
+    <!-- Header -->
+
+    <header class="top-header">
+
+      <div>
+        <h1>Employee Management</h1>
+        <p>Manage your team and employee information</p>
+      </div>
+
+      <div class="profile">
+
+        <div class="profile-avatar">
+          A
+        </div>
+
+        <div>
+          <strong>Admin</strong>
+          <small>Administrator</small>
+        </div>
+
+      </div>
+
+    </header>
+
+
+    <!-- ==============================
+         DASHBOARD
+         ============================== -->
+
+    <section class="dashboard-section">
+
+      <div class="welcome-text">
+
+        <h2>Dashboard</h2>
+
+        <p>
+          Here's an overview of your employees.
+        </p>
+
+      </div>
+
+
+      <div class="dashboard">
+
+
+        <!-- Total -->
+
+        <div class="dashboard-card total-card">
+
+          <div class="card-icon">
+            👥
+          </div>
+
+          <div>
+
+            <span>Total Employees</span>
+
+            <p>
+              {{ totalEmployees() }}
+            </p>
+
+          </div>
+
+        </div>
+
+
+        <!-- Active -->
+
+        <div class="dashboard-card active-card">
+
+          <div class="card-icon">
+            ✓
+          </div>
+
+          <div>
+
+            <span>Active Employees</span>
+
+            <p>
+              {{ activeEmployees() }}
+            </p>
+
+          </div>
+
+        </div>
+
+
+        <!-- Inactive -->
+
+        <div class="dashboard-card inactive-card">
+
+          <div class="card-icon">
+            !
+          </div>
+
+          <div>
+
+            <span>Inactive Employees</span>
+
+            <p>
+              {{ inactiveEmployees() }}
+            </p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- ==============================
+         ADD / UPDATE EMPLOYEE
+         ============================== -->
+
+    <section class="employee-form-section">
+
+      <div class="section-heading">
+
+        <div>
+
+          <h2>
+            {{ editingEmployeeId ? 'Update Employee' : 'Add Employee' }}
+          </h2>
+
+          <p>
+            {{
+              editingEmployeeId
+                ? 'Update employee information'
+                : 'Add a new employee to your organization'
+            }}
+          </p>
+
+        </div>
+
+      </div>
+
+
+      <form
+        (ngSubmit)="editingEmployeeId ? updateEmployee() : addEmployee()"
+      >
+
+
+        <div class="form-group">
+
+          <label>Employee ID</label>
+
+          <input
+            type="text"
+            name="employee_id"
+            [(ngModel)]="newEmployee.employee_id"
+            required
+          >
+
+        </div>
+
+
+        <div class="form-group">
+
+          <label>Name</label>
+
+          <input
+            type="text"
+            name="name"
+            [(ngModel)]="newEmployee.name"
+            required
+          >
+
+        </div>
+
+
+        <div class="form-group">
+
+          <label>Email</label>
+
+          <input
+            type="email"
+            name="email"
+            [(ngModel)]="newEmployee.email"
+            required
+          >
+
+        </div>
+
+
+        <div class="form-group">
+
+          <label>Phone</label>
+
+          <input
+            type="text"
+            name="phone"
+            [(ngModel)]="newEmployee.phone"
+            required
+          >
+
+        </div>
+
+
+        <div class="form-group">
+
+          <label>Department</label>
+
+          <input
+            type="text"
+            name="department"
+            [(ngModel)]="newEmployee.department"
+            required
+          >
+
+        </div>
+
+
+        <div class="form-group">
+
+          <label>Designation</label>
+
+          <input
+            type="text"
+            name="designation"
+            [(ngModel)]="newEmployee.designation"
+            required
+          >
+
+        </div>
+
+
+        <div class="form-group">
+
+          <label>Salary</label>
+
+          <input
+            type="number"
+            name="salary"
+            [(ngModel)]="newEmployee.salary"
+            required
+          >
+
+        </div>
+
+
+        <div class="form-group">
+
+          <label>Joining Date</label>
+
+          <input
+            type="date"
+            name="joining_date"
+            [(ngModel)]="newEmployee.joining_date"
+            required
+          >
+
+        </div>
+
+
+        <div class="form-group">
+
+          <label>Status</label>
+
+          <select
+            name="status"
+            [(ngModel)]="newEmployee.status"
+          >
+
+            <option value="Active">
+              Active
+            </option>
+
+            <option value="Inactive">
+              Inactive
+            </option>
+
+          </select>
+
+        </div>
+
+
+        <div class="form-actions">
+
+          <button type="submit">
+
+            {{ editingEmployeeId ? 'Update Employee' : 'Add Employee' }}
+
+          </button>
+
+        </div>
+
+      </form>
+
+    </section>
+
+
+    <!-- ==============================
+         SEARCH & FILTERS
+         ============================== -->
+
+    <section class="employee-list-section">
+
+
+      <div class="section-heading">
+
+        <div>
+
+          <h2>Employees</h2>
+
+          <p>
+            Manage and search your employee records
+          </p>
+
+        </div>
+
+        <div class="employee-count">
+
+          {{ employees().length }} Employees
+
+        </div>
+
+      </div>
+
+
+      <!-- Search -->
+
+      <div class="search-filter-bar">
+
+        <div class="search-box">
+
+          <span class="search-icon">
+            🔍
+          </span>
+
+          <input
+            type="text"
+            placeholder="Search employees..."
+            [(ngModel)]="searchText"
+            (input)="searchEmployees()"
+          >
+
+        </div>
+
+
+        <!-- Department -->
+
+        <div class="filter">
+
+          <label>
+            Department
+          </label>
+
+          <select
+            [(ngModel)]="selectedDepartment"
+            (change)="searchEmployees()"
+          >
+
+            <option value="">
+              All Departments
+            </option>
+
+            <option value="HR">
+              HR
+            </option>
+
+            <option value="IT">
+              IT
+            </option>
+
+            <option value="Finance">
+              Finance
+            </option>
+
+          </select>
+
+        </div>
+
+
+        <!-- Status -->
+
+        <div class="filter">
+
+          <label>
+            Status
+          </label>
+
+          <select
+            [(ngModel)]="selectedStatus"
+            (change)="searchEmployees()"
+          >
+
+            <option value="">
+              All Status
+            </option>
+
+            <option value="Active">
+              Active
+            </option>
+
+            <option value="Inactive">
+              Inactive
+            </option>
+
+          </select>
+
+        </div>
+
+      </div>
+
+
+      <!-- ==============================
+           EMPLOYEE TABLE
+           ============================== -->
+
+      <div class="table-container">
+
+        <table>
+
+          <thead>
+
+            <tr>
+
+              <th>Employee ID</th>
+
+              <th>Name</th>
+
+              <th>Email</th>
+
+              <th>Department</th>
+
+              <th>Designation</th>
+
+              <th>Salary</th>
+
+              <th>Status</th>
+
+              <th>Actions</th>
+
+            </tr>
+
+          </thead>
+
+
+          <tbody>
+
+            @for (
+              employee of filteredEmployees();
+              track employee.employee_id
+            ) {
+
+              <tr>
+
+                <td>
+
+                  <strong>
+                    {{ employee.employee_id }}
+                  </strong>
+
+                </td>
+
+
+                <td>
+
+                  {{ employee.name }}
+
+                </td>
+
+
+                <td>
+
+                  {{ employee.email }}
+
+                </td>
+
+
+                <td>
+
+                  {{ employee.department }}
+
+                </td>
+
+
+                <td>
+
+                  {{ employee.designation }}
+
+                </td>
+
+
+                <td>
+
+                  ₹{{ employee.salary }}
+
+                </td>
+
+
+                <td>
+
+                  <span
+                    class="status"
+                    [class.active]="employee.status === 'Active'"
+                    [class.inactive]="employee.status === 'Inactive'"
+                  >
+
+                    {{ employee.status }}
+
+                  </span>
+
+                </td>
+
+
+                <td>
+
+                  <div class="action-buttons">
+
+                    <button
+                      class="view-btn"
+                      (click)="viewEmployee(employee)"
+                    >
+                      View
+                    </button>
+
+                    <button
+                      class="edit-btn"
+                      (click)="editEmployee(employee)"
+                    >
+                      Edit
+                    </button>
+
+                    <button
+                      class="delete-btn"
+                      (click)="deleteEmployee(employee.employee_id)"
+                    >
+                      Delete
+                    </button>
+
+                  </div>
+
+                </td>
+
+              </tr>
+
+            }
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+    </section>
+
+
+    <!-- ==============================
+         EMPLOYEE DETAILS
+         ============================== -->
+
+    @if (selectedEmployee) {
+
+      <div class="employee-details-overlay">
+
+        <div class="employee-details">
+
+          <div class="details-header">
+
+            <div>
+
+              <h2>
+                Employee Details
+              </h2>
+
+              <p>
+                Complete employee information
+              </p>
+
+            </div>
+
+            <button
+              class="close-btn"
+              (click)="selectedEmployee = null"
+            >
+              ×
+            </button>
+
+          </div>
+
+
+          <div class="details-profile">
+
+            <div class="details-avatar">
+
+              {{ selectedEmployee.name.charAt(0) }}
+
+            </div>
+
+            <div>
+
+              <h3>
+                {{ selectedEmployee.name }}
+              </h3>
+
+              <span>
+                {{ selectedEmployee.designation }}
+              </span>
+
+            </div>
+
+          </div>
+
+
+          <div class="details-grid">
+
+            <div class="detail-item">
+
+              <span>Employee ID</span>
+
+              <strong>
+                {{ selectedEmployee.employee_id }}
+              </strong>
+
+            </div>
+
+
+            <div class="detail-item">
+
+              <span>Email</span>
+
+              <strong>
+                {{ selectedEmployee.email }}
+              </strong>
+
+            </div>
+
+
+            <div class="detail-item">
+
+              <span>Phone</span>
+
+              <strong>
+                {{ selectedEmployee.phone }}
+              </strong>
+
+            </div>
+
+
+            <div class="detail-item">
+
+              <span>Department</span>
+
+              <strong>
+                {{ selectedEmployee.department }}
+              </strong>
+
+            </div>
+
+
+            <div class="detail-item">
+
+              <span>Designation</span>
+
+              <strong>
+                {{ selectedEmployee.designation }}
+              </strong>
+
+            </div>
+
+
+            <div class="detail-item">
+
+              <span>Salary</span>
+
+              <strong>
+                ₹{{ selectedEmployee.salary }}
+              </strong>
+
+            </div>
+
+
+            <div class="detail-item">
+
+              <span>Joining Date</span>
+
+              <strong>
+                {{ selectedEmployee.joining_date }}
+              </strong>
+
+            </div>
+
+
+            <div class="detail-item">
+
+              <span>Status</span>
+
+              <span
+                class="status"
+                [class.active]="selectedEmployee.status === 'Active'"
+                [class.inactive]="selectedEmployee.status === 'Inactive'"
+              >
+                {{ selectedEmployee.status }}
+              </span>
+
+            </div>
+
+          </div>
+
+
+          <div class="details-footer">
+
+            <button
+              class="close-details-btn"
+              (click)="selectedEmployee = null"
+            >
+              Close
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    }
+
+
+  </main>
+
+</div>

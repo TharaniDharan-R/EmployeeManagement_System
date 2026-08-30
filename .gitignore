@@ -1,6 +1,7 @@
 # Python
 backend/.env
 backend/.env.*
+!backend/.env.example
 backend/.venv/
 backend/**/__pycache__/
 backend/**/*.pyc
@@ -16,6 +17,7 @@ frontend/.angular/
 frontend/.cache/
 frontend/.env
 frontend/.env.*
+!frontend/.env.example
 
 # OS / IDE
 .DS_Store
